@@ -29,8 +29,13 @@
   button:active { opacity: .55; }
   main { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; padding: 0 max(20px, calc(50% - 240px)) 28px; }
   /* 下の切りかえ */
-  .tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--sep); background: var(--bg); padding: 0 max(0px, calc(50% - 260px)) var(--safe-b); }
+  .tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--sep); background: var(--bg); padding: 0 max(0px, calc(50% - 260px)) var(--safe-b); }
   .tabs button { border: 0; background: none; color: var(--sub); font-size: 10.5px; font-weight: 500; padding: 7px 0 6px; } .tabs svg { display: block; width: 22px; height: 22px; margin: 0 auto 2px; } .tabs .on { color: #2F5D8C; font-weight: 600; }
+  /* 使い方 */
+  .ab { padding: 22px 0 8px; line-height: 1.85; font-size: 14.5px; } .ab .lead { font-size: 23px; font-weight: 600; line-height: 1.5; letter-spacing: .01em; margin: 0 0 14px; } .ab p { margin: 0; color: #3C454D; text-wrap: pretty; }
+  .ab h2 { font-size: 12px; margin: 34px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--sep); }
+  .ab dl { margin: 0; } .ab dl div { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--sep); } .ab dt { grid-column: 2; font-size: 15.5px; font-weight: 600; line-height: 1.5; } .ab dd { grid-column: 2; margin: 3px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--sub); text-wrap: pretty; }
+  .ab dl div::before { grid-row: 1 / 3; content: attr(data-n); font-size: 22px; font-weight: 300; line-height: 1.1; color: var(--ac); } .ab dl.pl div { grid-template-columns: 0 minmax(0, 1fr); } .ab dl.pl div::before { content: ''; }
   /* まとめたカレンダー */
   .all { padding-top: 2px; } .all .cal-h { border-top: 0; } .all .day { height: 50px; align-content: center; justify-items: center; gap: 4px; padding-top: 3px; border-radius: 10px; } .all .day::before { display: none; } .all .day span { line-height: 1; }
   .all .day.sel { background: #E9EEF3; } .dots { display: flex; gap: 3px; height: 6px; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); }
@@ -88,7 +93,7 @@
 <header><button class="icon-btn" id="back" aria-label="一覧へ戻る" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl">najimi</h1>
   <button class="icon-btn" id="setBtn" aria-label="設定"></button></header>
 <main id="main"></main>
-<nav class="tabs" id="tabs"><button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h9M4 12h9M4 17.500h9"/><circle cx="18.500" cy="6.500" r="1.800"/><circle cx="18.500" cy="12" r="1.800"/><circle cx="18.500" cy="17.500" r="1.800"/></svg>もの</button><button data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v3.500M16 3v3.500"/></svg>カレンダー</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h9M4 12h9M4 17.500h9"/><circle cx="18.500" cy="6.500" r="1.800"/><circle cx="18.500" cy="12" r="1.800"/><circle cx="18.500" cy="17.500" r="1.800"/></svg>もの</button><button data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v3.500M16 3v3.500"/></svg>カレンダー</button><button data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.800C10.300 5.500 7.800 5 4 5v13.500c3.800 0 6.300.5 8 1.800 1.700-1.300 4.200-1.800 8-1.800V5c-3.800 0-6.300.5-8 1.800zM12 6.800v13.500"/></svg>使い方</button></nav>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet"></div>
 <input type="file" id="file" accept="application/json,.json" hidden>
@@ -97,7 +102,7 @@
 
 <script>
 (() => {
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.3.0';
   const $ = (id) => document.getElementById(id);
   const pad = (n) => String(n).padStart(2, '0');
   const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -152,7 +157,7 @@
   }
 
   // ---------- 画面 ----------
-  let tab = 'items', cur = null, sel = todayISO(), cy = new Date().getFullYear(), cm = new Date().getMonth(), order = [];   // tab: items=もの all=まとめたカレンダー
+  let tab = 'items', cur = null, sel = todayISO(), cy = new Date().getFullYear(), cm = new Date().getMonth(), order = [];   // tab: items=もの all=まとめたカレンダー about=使い方
   // 一覧は、この1年でよく使ったもの順。押した瞬間に並びが動かないよう、一覧を開いたときだけ並べ直す
   function sortHome() { const n = new Map(items.map((i) => [i.id, last12(i).reduce((a, x) => a + x[1], 0)])); order = [...items].sort((a, b) => n.get(b.id) - n.get(a.id) || a.createdAt - b.createdAt).map((i) => i.id); }
   function render() {
@@ -161,7 +166,7 @@
     $('back').hidden = !it; $('ttl').textContent = it ? it.name : 'najimi';
     $('setBtn').innerHTML = it ? PEN : GEAR; $('setBtn').setAttribute('aria-label', it ? '名前と色を直す' : '設定');
     document.querySelectorAll('#tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-pressed', b.dataset.tab === tab); });
-    it ? renderItem(it) : tab === 'all' ? renderAll() : renderHome();
+    it ? renderItem(it) : tab === 'all' ? renderAll() : tab === 'about' ? renderAbout() : renderHome();
   }
   function renderHome() {
     const t = todayISO();
@@ -187,6 +192,29 @@
       + (!items.length ? '<div class="empty" style="padding-top:36px"><b>まだ、ものがありません。</b></div><button class="go" data-add="1">ものを足す</button>'
         : !sel ? '<div class="last" style="border:0">日を押すと、その日に使ったものが出ます</div>'
         : `<div class="dh">${sd.getMonth() + 1}月${sd.getDate()}日（${'日月火水木金土'[sd.getDay()]}）<small>${u ? `${u}つ使った` : '使ったものを押す'}</small></div>` + l.map((i) => { const on = i.days.includes(sel); return `<div class="it sm c${i.color}"><button class="dr" data-open="${esc(i.id)}"><i></i><span>${esc(i.name)}</span></button><button class="tdy${on ? ' on' : ''}${popped === i.id ? ' pop' : ''}" data-use="${esc(i.id)}" aria-pressed="${on}" aria-label="${esc(i.name)}をこの日に使った"><span>${CHECK}</span></button></div>`; }).join('')) + '</div>';
+  }
+  function renderAbout() {
+    const li = (l) => l.map(([t, d], i) => `<div data-n="${i + 1}"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+    $('main').innerHTML = `<div class="ab"><p class="lead">たまに使うものを、<br>どのくらい使っているか。</p>
+      <p>毎日は使わないものほど、どのくらい使っているかは意外と覚えていません。najimiは、使った日を押すだけで、それが見えるようにするアプリです。</p>
+      <h2>大事にしていること</h2><dl class="pl">${li([
+        ['押すだけ', '回数も感想も書かず、丸を付けるだけです。'],
+        ['もの1つに、カレンダー1つ', 'ものごとに、使った日と使わなかった日が見えます。'],
+        ['数えるのは、日数', '1日に何度使っても、1日と数えます。'],
+        ['決めるのは、自分', '使わない月があっても、急かしません。'],
+      ])}</dl>
+      <h2>使い方</h2><dl>${li([
+        ['ものを足す', '「もの」の「＋ ものを足す」から足します。'],
+        ['使った日を押す', '今日なら、一覧の右の丸を押します。前の日は、ものの名前を押すと出るカレンダーで押します。'],
+        ['どのくらい使ったかを見る', 'ものの名前を押すと、今月・今年の日数、月の平均、この1年のグラフが出ます。'],
+        ['まとめて見る', '「カレンダー」では、全部のものが色の点で並びます。日を押すと、その日に使ったものを見たり、まとめて付けたりできます。'],
+      ])}</dl>
+      <h2>こんなときは</h2><dl class="pl">${li([
+        ['押しまちがえた', 'もう一度押すと外れます。'],
+        ['名前や色を変えたい、消したい', 'ものの名前を押して、右上の鉛筆から。'],
+        ['月の平均が「–」のまま', '最初に使った日から2か月たつと出ます。'],
+        ['記録をとっておきたい', '記録はこの端末の中だけにあります。右上の設定の「データを書き出す（バックアップ）」で残せます。'],
+      ])}</dl></div>`;
   }
   function renderItem(it) {
     const t = todayISO(), now = D(t), p = ym(cy, cm), here = p === t.slice(0, 7), n = cnt(it, p), yn = cnt(it, String(cy)), a = avg(it), last = [...it.days].reverse().find((d) => d <= t);
