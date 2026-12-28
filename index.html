@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>najimi</title>
+<meta name="theme-color" content="#E9EEF2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="najimi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%232F5D8C' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23244A72' d='M14 13h36v26.500c0 2-.9 3.700-2.600 4.700L32 53 16.600 44.200A5.400 5.400 0 0 1 14 39.500z'/%3E%3Cpath d='M18.500 23.500V39c0 .8.400 1.500 1.100 1.900L32 48l12.400-7.100c.7-.4 1.100-1.100 1.100-1.900V23.500M18.500 18h27' fill='none' stroke='%23F2B84B' stroke-width='2.200' stroke-dasharray='4.200 2.800' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32.500' r='6.500' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>/* iPhoneが容量不足のときに保存データを消さないよう、端末にお願いしておく */try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(function(p){if(!p)navigator.storage.persist();}).catch(function(){});}catch(e){}</script>
+<style>
+  :root { --ac: #2F5D8C; --bg: #E9EEF2; --card: #FFFFFF; --text: #1F2933; --sub: #5F6B77; --faint: #A3ADB7; --sep: rgba(31,41,51,.1); --kb: 0px; --vh: 100vh;
+    --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+  /* ものごとの色 */
+  .c0 { --ac: #2F5D8C; } .c1 { --ac: #9A5B2E; } .c2 { --ac: #4E7038; } .c3 { --ac: #8C3A4F; } .c4 { --ac: #6A4C8C; } .c5 { --ac: #1E7672; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; color: var(--text); font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { background: var(--bg); min-height: 100vh; padding-bottom: calc(100px + var(--safe-b)); -webkit-user-select: none; user-select: none; }
+  button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); height: calc(52px + var(--safe-t)); padding: var(--safe-t) 10px 0; display: flex; align-items: center; justify-content: space-between; }
+  h1 { position: absolute; left: 64px; right: 64px; bottom: 0; height: 52px; line-height: 52px; margin: 0; text-align: center; font-size: 18px; font-weight: 900; pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icon-btn { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; color: var(--ac); } .icon-btn[hidden] { display: grid; visibility: hidden; }
+  main { max-width: 520px; margin: 0 auto; padding: 4px 16px 0; }
+  .card { background: var(--card); border-radius: 18px; padding: 10px 12px 14px; }
+  /* 一覧 */
+  .it { display: grid; grid-template-columns: minmax(0, 1fr) 92px; background: var(--card); border-radius: 18px; margin-top: 10px; overflow: hidden; }
+  .it-m { border: 0; background: none; text-align: left; padding: 14px 4px 14px 16px; min-width: 0; }
+  .it-m b { display: block; font-size: 16.5px; font-weight: 900; line-height: 1.4; overflow-wrap: anywhere; }
+  .nums { display: flex; gap: 16px; margin-top: 4px; font-size: 12.5px; color: var(--sub); align-items: baseline; } .nums strong { font-size: 24px; font-weight: 900; color: var(--ac); margin: 0 2px 0 5px; line-height: 1.2; }
+  .bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; height: 28px; margin-top: 8px; max-width: 220px; } .bars i { display: block; background: var(--ac); border-radius: 2px; min-height: 3px; } .bars i.z { background: #D5DCE2; }
+  .tdy { border: 0; border-left: 1px solid var(--sep); background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--sub); padding: 8px 2px; }
+  .tdy span { width: 42px; height: 42px; border-radius: 50%; border: 2px dashed var(--ac); display: grid; place-items: center; color: var(--ac); } .tdy svg { width: 22px; height: 22px; }
+  .tdy.on { color: var(--ac); } .tdy.on span { background: var(--ac); border: 2px solid var(--ac); color: #fff; }
+  /* もの別のカレンダー */
+  .cal-h { display: flex; align-items: center; justify-content: space-between; } .cal-h b { font-size: 18px; font-weight: 900; } .cal-h .icon-btn:disabled { opacity: .25; }
+  .cal-h b button { all: unset; margin-left: 10px; font-size: 12.5px; font-weight: 700; color: var(--ac); padding: 6px 0; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+  .wh { text-align: center; font-size: 11px; font-weight: 700; color: var(--sub); padding-bottom: 2px; } .wh.su { color: #C0392F; } .wh.sa { color: #2F62B8; }
+  .day { position: relative; aspect-ratio: 1; border: 0; border-radius: 12px; background: #F1F4F6; padding: 0; font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  .day.on { background: var(--ac); color: #fff; } .day.on::after { content: ''; position: absolute; inset: 4px; border: 1.500px dashed #F2C66B; border-radius: 8px; pointer-events: none; }
+  .day.today { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ac); } .day.none, .day.future { background: none; cursor: default; } .day.future { color: var(--faint); font-weight: 500; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; } .st { background: var(--card); border-radius: 16px; padding: 10px 14px 12px; font-size: 12.5px; font-weight: 700; color: var(--sub); } .st div { font-size: 14px; color: var(--text); } .st strong { font-size: 36px; font-weight: 900; color: var(--ac); line-height: 1.15; margin-right: 3px; }
+  .line { background: var(--card); border-radius: 16px; padding: 13px 16px; margin-top: 10px; font-size: 14px; display: grid; gap: 7px; } .line div { display: flex; justify-content: space-between; gap: 12px; } .line span { color: var(--sub); } .line b { font-weight: 700; text-align: right; }
+  h2 { font-size: 14px; font-weight: 900; margin: 20px 4px 8px; }
+  .yb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; } .yb button { border: 0; background: none; padding: 0; display: grid; grid-template-rows: 16px 72px 18px; font-size: 11px; color: var(--sub); text-align: center; border-radius: 8px; } .yb em { font-style: normal; font-weight: 700; color: var(--text); } .yb u { text-decoration: none; display: flex; align-items: flex-end; justify-content: center; } .yb i { display: block; width: 68%; background: var(--ac); border-radius: 4px 4px 0 0; min-height: 3px; opacity: .55; } .yb i.z { background: #D5DCE2; opacity: 1; } .yb .cur i { opacity: 1; } .yb .cur { color: var(--ac); font-weight: 900; } .yb s { text-decoration: none; padding-top: 3px; }
+  .empty { background: var(--card); border-radius: 18px; padding: 34px 20px; text-align: center; font-size: 15px; line-height: 1.8; color: var(--sub); margin-top: 10px; } .empty b { color: var(--text); font-size: 16.5px; }
+  .fab[hidden] { display: none; } .fab { position: fixed; left: 16px; right: 16px; bottom: calc(16px + var(--safe-b)); z-index: 6; max-width: 488px; width: calc(100% - 32px); margin: 0 auto; border: 0; border-radius: 17px; padding: 17px; background: var(--ac); color: #fff; font-weight: 900; font-size: 17px; box-shadow: 0 8px 20px rgba(31,41,51,.22); }
+  .scrim { position: fixed; inset: 0; z-index: 20; background: rgba(31,41,51,.42); opacity: 0; pointer-events: none; transition: opacity .2s; } .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: var(--kb); z-index: 21; max-width: 520px; margin: 0 auto; background: var(--bg); border-radius: 20px 20px 0 0; max-height: calc(var(--vh) - var(--safe-t) - 16px); overflow-y: auto; padding: 8px 16px calc(18px + var(--safe-b)); transform: translateY(calc(105% + var(--kb))); visibility: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s .25s; }
+  .sheet.on { transform: none; visibility: visible; transition: transform .25s cubic-bezier(.2,.8,.2,1); } body.kb .sheet { padding-bottom: 14px; }
+  .grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(0,0,0,.16); margin: 0 auto 6px; }
+  .sh-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; } .sh-h b { font-size: 17px; font-weight: 900; line-height: 1.4; } .sh-h button { border: 0; background: none; color: var(--ac); font-weight: 700; font-size: 15px; padding: 10px 6px; white-space: nowrap; }
+  label { display: block; font-size: 13.5px; font-weight: 700; color: var(--sub); margin: 12px 2px 6px; }
+  .in { display: block; width: 100%; border: 1.5px solid #C5C9D1; border-radius: 12px; background: #fff; color: var(--text); font: inherit; font-size: 17px; font-weight: 700; padding: 13px 14px; outline: none; -webkit-user-select: text; user-select: text; } .in:focus { border-color: var(--ac); } .in::placeholder { color: #7D828D; font-weight: 500; }
+  .main-btn { display: block; width: 100%; border: 0; border-radius: 14px; background: var(--ac); color: #fff; font-weight: 900; font-size: 16.5px; padding: 15px; margin-top: 14px; }
+  .sub-btn { display: block; width: 100%; border: 0; border-radius: 12px; background: #fff; font-weight: 700; font-size: 15px; padding: 15px; margin-top: 10px; }
+  .sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .sw button { border: 0; background: var(--ac); height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; } .sw svg { width: 22px; height: 22px; opacity: 0; } .sw .on svg { opacity: 1; }
+  .del { display: block; margin: 10px auto 0; border: 0; background: none; color: #B4231A; font-weight: 700; font-size: 14.5px; padding: 11px 16px; }
+  .hint { font-size: 12.5px; color: var(--sub); line-height: 1.6; margin: 10px 4px 0; } .ver { text-align: center; color: var(--sub); font-size: 11px; margin-top: 18px; }
+  .dlg-bg { position: fixed; inset: 0; z-index: 50; background: rgba(34,38,46,.5); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .dlg { width: 100%; max-width: 330px; background: #fff; border-radius: 18px; padding: 20px 20px 10px; } .dlg b { font-size: 16px; } .dlg p { font-size: 14px; line-height: 1.6; color: var(--sub); margin: 6px 0 10px; }
+  .dlg div { display: flex; justify-content: flex-end; gap: 4px; } .dlg button { border: 0; background: none; font-weight: 700; font-size: 15px; padding: 10px 12px; color: var(--sub); } .dlg button.y { color: var(--text); }
+  .toast { position: fixed; left: 50%; top: calc(14px + var(--safe-t)); transform: translate(-50%, -20px); display: flex; align-items: center; gap: 14px; background: var(--text); color: #fff; font-size: 14px; font-weight: 700; padding: 11px 17px; border-radius: 12px; opacity: 0; pointer-events: none; transition: .2s; z-index: 60; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } .toast button { border: 0; background: none; color: #FFD98A; font-weight: 900; padding: 4px 0; }
+  #updateBanner { display: none; position: fixed; left: 16px; right: 16px; bottom: calc(84px + var(--safe-b)); z-index: 15; border: 0; background: #fff; border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 14px; justify-content: center; box-shadow: 0 6px 18px rgba(80,60,0,.25); }
+</style>
+</head>
+<body>
+<header><button class="icon-btn" id="back" aria-label="一覧へ戻る" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ttl">najimi</h1>
+  <button class="icon-btn" id="setBtn" aria-label="設定"></button></header>
+<main id="main"></main>
+<button class="fab" id="fab">＋ ものを足す</button>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status"></div>
+<button id="updateBanner">新しいバージョンがあります。タップで更新</button>
+
+<script>
+(() => {
+  const APP_VERSION = '1.0.0';
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const todayISO = () => isoOf(new Date());
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+  const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const GEAR = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></svg>';
+  const PEN = '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8.500 19z"/></svg>';
+  const COLORS = 6;
+
+  // ---------- 保存（IndexedDB） ----------
+  // item = { id, name, color:0〜5, days:['YYYY-MM-DD'…]（使った日。古い順。1日1回）, createdAt, updatedAt }
+  const DB_NAME = 'najimi-db', STORE = 'items', SCHEMA = 'najimi.v1', BK_KEY = 'najimi.lastBackupAt';
+  let db = null, items = [];
+  const openDB = () => new Promise((res, rej) => { const q = indexedDB.open(DB_NAME, 1); q.onupgradeneeded = () => q.result.createObjectStore(STORE, { keyPath: 'id' }); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  const getAll = () => new Promise((res, rej) => { const r = db.transaction(STORE).objectStore(STORE).getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const write = (fn) => new Promise((res, rej) => { const t = db.transaction(STORE, 'readwrite'); fn(t.objectStore(STORE)); t.oncomplete = () => res(); t.onerror = t.onabort = () => rej(t.error); });
+  const byId = (id) => items.find((i) => i.id === id);
+  // 1件を書きかえる。保存できたときだけ画面に出す
+  async function save(it, patch) {
+    const n = { ...it, ...patch, updatedAt: Date.now() };
+    try { await write((s) => s.put(n)); } catch (_) { toast('保存できませんでした'); return false; }
+    const i = items.findIndex((x) => x.id === n.id); if (i < 0) items.push(n); else items[i] = n;
+    render(); return true;
+  }
+  // 使った日をつけ外しする。続けて押しても取りこぼさないよう、1つずつ順番に
+  let queue = Promise.resolve();
+  const toggle = (id, iso) => (queue = queue.then(async () => {
+    const it = byId(id); if (!it) return; const on = it.days.includes(iso);
+    if (await save(it, { days: on ? it.days.filter((d) => d !== iso) : [...it.days, iso].sort() })) { try { navigator.vibrate && navigator.vibrate(12); } catch (_) {} }
+  }));
+
+  // ---------- 日付と数え方 ----------
+  const D = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const diff = (a, b) => Math.round((D(a) - D(b)) / 86400000);
+  const ym = (y, m) => { const d = new Date(y, m, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+  const cnt = (it, p) => it.days.filter((d) => d.startsWith(p)).length;
+  // 今月までの12か月ぶん（古い順）
+  const last12 = (it) => { const t = new Date(); return Array.from({ length: 12 }, (_, i) => { const k = ym(t.getFullYear(), t.getMonth() - 11 + i); return [k, cnt(it, k)]; }); };
+  // 月の平均。記録しはじめてから（長ければ直近1年）で割る。2か月たつまでは出さない
+  function avg(it) {
+    if (!it.days.length) return null; const t = todayISO(), span = Math.min(diff(t, it.days[0]) + 1, 365); if (span < 60) return null;
+    return (it.days.filter((d) => diff(t, d) < span).length / span * 30.44).toFixed(1);
+  }
+
+  // ---------- 画面 ----------
+  let cur = null, cy = 0, cm = 0, order = [];
+  // 一覧は、この1年でよく使ったもの順。押した瞬間に並びが動かないよう、一覧を開いたときだけ並べ直す
+  function sortHome() { const n = new Map(items.map((i) => [i.id, last12(i).reduce((a, x) => a + x[1], 0)])); order = [...items].sort((a, b) => n.get(b.id) - n.get(a.id) || a.createdAt - b.createdAt).map((i) => i.id); }
+  function render() {
+    const it = cur && byId(cur); if (cur && !it) { cur = null; sortHome(); }
+    document.body.className = it ? 'c' + it.color : ''; if (document.activeElement && document.activeElement.tagName === 'INPUT') fit();
+    $('back').hidden = !it; $('fab').hidden = !!it; $('ttl').textContent = it ? it.name : 'najimi';
+    $('setBtn').innerHTML = it ? PEN : GEAR; $('setBtn').setAttribute('aria-label', it ? '名前と色を直す' : '設定');
+    it ? renderItem(it) : renderHome();
+  }
+  function renderHome() {
+    const t = todayISO();
+    for (const i of items) if (!order.includes(i.id)) order.push(i.id);
+    $('main').innerHTML = items.length ? order.map(byId).filter(Boolean).map((it) => {
+      const l = last12(it), max = Math.max(4, ...l.map((x) => x[1])), on = it.days.includes(t);
+      return `<div class="it c${it.color}"><button class="it-m" data-open="${esc(it.id)}"><b>${esc(it.name)}</b><div class="nums"><span>今月<strong>${cnt(it, t.slice(0, 7))}</strong>日</span><span>今年<strong>${cnt(it, t.slice(0, 4))}</strong>日</span></div><div class="bars" aria-hidden="true">${l.map(([, n]) => `<i class="${n ? '' : 'z'}" style="height:${Math.round(n / max * 100)}%"></i>`).join('')}</div></button><button class="tdy${on ? ' on' : ''}" data-today="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(it.name)}を今日使った"><span>${on ? CHECK : PLUS}</span>${on ? '使った' : '今日使った'}</button></div>`;
+    }).join('') : '<div class="empty"><b>たまに使うものを足してください。</b><br>もの1つに、カレンダーが1つ付きます。<br>使った日を押すだけです。</div>';
+  }
+  function renderItem(it) {
+    const t = todayISO(), now = D(t), p = ym(cy, cm), here = p === t.slice(0, 7), n = cnt(it, p), yn = cnt(it, String(cy)), a = avg(it), last = [...it.days].reverse().find((d) => d <= t);
+    let g = [...'日月火水木金土'].map((w, i) => `<div class="wh${i === 0 ? ' su' : i === 6 ? ' sa' : ''}">${w}</div>`).join('') + '<div class="day none"></div>'.repeat(new Date(cy, cm, 1).getDay());
+    for (let d = 1, e = new Date(cy, cm + 1, 0).getDate(); d <= e; d++) {
+      const iso = `${p}-${pad(d)}`, on = it.days.includes(iso);
+      g += iso > t ? `<div class="day future">${d}</div>` : `<button class="day${on ? ' on' : ''}${iso === t ? ' today' : ''}" data-day="${iso}" aria-pressed="${on}" aria-label="${cm + 1}月${d}日">${d}</button>`;
+    }
+    const ar = (v, d, l, off) => `<button class="icon-btn" data-mv="${v}" aria-label="${l}"${off ? ' disabled' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
+    const l = last12(it), max = Math.max(4, ...l.map((x) => x[1])), ago = last && diff(t, last), ld = last && D(last);
+    $('main').innerHTML = `<div class="stats"><div class="st">${here ? '今月' : `${cm + 1}月`}<div><strong>${n}</strong>日</div></div><div class="st">${cy === now.getFullYear() ? '今年' : `${cy}年`}<div><strong>${yn}</strong>日</div></div></div>`
+      + `<div class="card" id="cal"><div class="cal-h">${ar(-1, 'M15 5l-7 7 7 7', '前の月')}<b>${cy}年${cm + 1}月${here ? '' : '<button data-mv="0">今月へ</button>'}</b>${ar(1, 'M9 5l7 7-7 7', '次の月', here)}</div><div class="grid">${g}</div></div>`
+      + `<div class="line"><div><span>前に使った日</span><b>${last ? `${ld.getFullYear() === now.getFullYear() ? '' : ld.getFullYear() + '年'}${ld.getMonth() + 1}月${ld.getDate()}日（${ago ? ago + '日前' : '今日'}）` : 'まだありません'}</b></div>${a ? `<div><span>ならすと</span><b>月に${a}日</b></div>` : ''}</div>`
+      + `<h2>この1年</h2><div class="card"><div class="yb">${l.map(([k, v]) => `<button data-ym="${k}" class="${k === p ? 'cur' : ''}" aria-label="${+k.slice(0, 4)}年${+k.slice(5)}月 ${v}日"><em>${v || ''}</em><u><i class="${v ? '' : 'z'}" style="height:${Math.round(v / max * 100)}%"></i></u><s>${+k.slice(5)}</s></button>`).join('')}</div></div>`;
+  }
+  function move(n) { const t = new Date(), d = n ? new Date(cy, cm + n, 1) : t; if (d > t) return; cy = d.getFullYear(); cm = d.getMonth(); render(); }
+  function openCal(id) { const t = new Date(); cur = id; cy = t.getFullYear(); cm = t.getMonth(); render(); scrollTo(0, 0); }
+  function home() { cur = null; sortHome(); render(); scrollTo(0, 0); }
+  let sx = null, sy = 0, swiped = 0;
+  $('main').addEventListener('click', (e) => {
+    if (Date.now() - swiped < 350) return;
+    const b = e.target.closest('[data-open],[data-today],[data-mv],[data-day],[data-ym]'); if (!b) return; const d = b.dataset;
+    if (d.open) openCal(d.open); else if (d.today) toggle(d.today, todayISO()); else if (d.mv) move(+d.mv); else if (d.day) toggle(cur, d.day);
+    else { cy = +d.ym.slice(0, 4); cm = +d.ym.slice(5) - 1; render(); }
+  });
+  $('main').addEventListener('touchstart', (e) => { sx = e.target.closest('#cal') && e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+  $('main').addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = Date.now(); move(dx < 0 ? 1 : -1); } });
+  $('back').onclick = home;
+  $('fab').onclick = () => openEdit(null);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && db) render(); });   // 日付が変わっていたら出し直す
+
+  // ---------- 足す・直す ----------
+  let composing = false, composedAt = 0;
+  function openEdit(it) {
+    // 足すときは、まだ使っていない（いちばん少ない）色から
+    const used = Array.from({ length: COLORS }, (_, c) => items.filter((i) => i.color === c).length); let color = it ? it.color : used.indexOf(Math.min(...used)), busy = false;
+    openSheet(`<div class="sh-h"><b>${it ? '名前と色' : 'ものを足す'}</b><button id="x">閉じる</button></div><label for="nm">なにを使う？</label><input class="in" id="nm" value="${it ? esc(it.name) : ''}" placeholder="例：モバイルバッテリー" maxlength="40" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><label>色</label><div class="sw" id="sw">${used.map((_, c) => `<button class="c${c}${c === color ? ' on' : ''}" data-c="${c}" aria-label="色${c + 1}" aria-pressed="${c === color}">${CHECK}</button>`).join('')}</div><button class="main-btn" id="ok">${it ? '保存' : '足す'}</button>${it ? '<button class="del" id="del">このものを消す</button>' : ''}`);
+    $('sheet').scrollTop = 0; $('x').onclick = closeSheet;
+    $('sw').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; color = +b.dataset.c; $('sw').querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); };
+    const go = async () => {
+      const name = $('nm').value.replace(/\s+/g, ' ').trim(); if (busy) return; if (!name) { toast('名前を書いてください'); return; }
+      if (items.some((i) => i.name === name && (!it || i.id !== it.id))) { toast('同じ名前のものがあります'); return; }
+      busy = true; const ok = await save(it ? byId(it.id) : { id: uid(), days: [], createdAt: Date.now() }, { name, color }); busy = false;
+      if (ok) { closeSheet(); toast(it ? '保存しました' : '足しました'); }
+    };
+    // 改行キーで確定。日本語変換の確定では送らない
+    const t = $('nm');
+    t.addEventListener('compositionstart', () => { composing = true; }); t.addEventListener('compositionend', () => { composing = false; composedAt = Date.now(); });
+    t.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (composing || e.isComposing || e.keyCode === 229 || Date.now() - composedAt < 60) return; e.preventDefault(); go(); });
+    $('ok').onclick = go;
+    if (it) $('del').onclick = async () => {
+      const old = byId(it.id); try { await write((s) => s.delete(old.id)); } catch (_) { toast('消せませんでした'); return; }
+      items = items.filter((i) => i.id !== old.id); closeSheet(); home(); toast('消しました', () => save(old, {}));
+    };
+    else t.focus();
+  }
+
+  // ---------- シート（キーボードに隠れないよう、見えている範囲を追いかける） ----------
+  const openSheet = (h) => { $('sheet').innerHTML = '<div class="grab"></div>' + h; $('scrim').classList.add('on'); $('sheet').classList.add('on'); };
+  const closeSheet = () => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); $('scrim').classList.remove('on'); $('sheet').classList.remove('on'); };
+  $('scrim').onclick = closeSheet;
+  let until = 0, raf = 0;
+  function fit() {
+    const v = window.visualViewport, h = v ? v.height : innerHeight, kb = v ? Math.max(0, innerHeight - v.height - v.offsetTop) : 0;
+    document.documentElement.style.setProperty('--kb', kb + 'px'); document.documentElement.style.setProperty('--vh', h + 'px'); document.body.classList.toggle('kb', kb > 80);
+  }
+  function loop() { fit(); raf = document.activeElement && document.activeElement.tagName === 'INPUT' || Date.now() < until ? requestAnimationFrame(loop) : 0; }
+  document.addEventListener('focusin', () => { if (!raf) loop(); });
+  document.addEventListener('focusout', () => { until = Date.now() + 1000; if (!raf) loop(); });
+  addEventListener('resize', fit); fit();
+
+
+  // ---------- 設定・バックアップ ----------
+  function bkText() { let t = 0; try { t = Number(localStorage.getItem(BK_KEY)) || 0; } catch (_) {} if (!t) return 'まだ一度もバックアップしていません。'; const d = Math.floor((Date.now() - t) / 86400000); return d ? `前回のバックアップから ${d}日` : '前回のバックアップ：今日'; }
+  $('setBtn').onclick = () => {
+    if (cur) { openEdit(byId(cur)); return; }
+    openSheet(`<div class="sh-h"><b>設定</b><button id="x">閉じる</button></div>
+      <button class="sub-btn" id="sExp">データを書き出す（バックアップ）</button><button class="sub-btn" id="sImp">データを取り込む</button>
+      <div class="hint">${bkText()}<br>記録はこの端末の中だけに保存されます。</div><div class="ver">najimi v${APP_VERSION}</div>`);
+    $('x').onclick = closeSheet; $('sExp').onclick = exportData; $('sImp').onclick = () => $('file').click();
+  };
+
+  // iPhoneの共有シートは、保存できても「キャンセル」と返すことがあるので本人に聞く
+  const askSaved = () => new Promise((res) => {
+    const bg = document.createElement('div'); bg.className = 'dlg-bg';
+    bg.innerHTML = '<div class="dlg"><b>バックアップは保存できましたか？</b><p>保存できていれば、今日の日付を記録します。</p><div><button data-v="0">やめた</button><button class="y" data-v="1">保存できた</button></div></div>';
+    bg.onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { bg.remove(); res(b.dataset.v === '1'); } };
+    document.body.appendChild(bg);
+  });
+  async function bkSave(app, text) {
+    const name = `${app}_${todayISO()}.json`;
+    if (navigator.maxTouchPoints > 0) {
+      try {
+        const file = new File([text], name, { type: 'application/json' });
+        if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'ok'; }
+      } catch (e) { if (e && e.name === 'AbortError') return (await askSaved()) ? 'ok' : 'cancel'; }
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return 'ok';
+  }
+  async function exportData() {
+    if (await bkSave('najimi', JSON.stringify({ schema: SCHEMA, version: APP_VERSION, exportedAt: new Date().toISOString(), items }, null, 1)) !== 'ok') return;
+    try { localStorage.setItem(BK_KEY, String(Date.now())); } catch (_) {}
+    closeSheet(); toast('書き出しました');
+  }
+  $('file').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (j.schema !== SCHEMA || !Array.isArray(j.items)) { toast('najimiのデータではありません'); return; }
+      const by = new Map(items.map((i) => [i.id, i])), put = [], ok = (s) => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && isoOf(D(s)) === s;
+      // 名前と色は新しいほう。日付は、どちらかにあれば残す
+      for (const x of j.items) if (x && typeof x.id === 'string' && typeof x.name === 'string' && x.name.trim()) {
+        const o = by.get(x.id), n = { id: x.id, name: x.name.trim(), color: Number.isInteger(x.color) && x.color >= 0 && x.color < COLORS ? x.color : 0, days: (Array.isArray(x.days) ? x.days : []).filter(ok), createdAt: Number(x.createdAt) || Date.now(), updatedAt: Number(x.updatedAt) || 0 };
+        const base = o && o.updatedAt >= n.updatedAt ? o : n, m = { ...base, days: [...new Set([...(o ? o.days : []), ...n.days])].sort() };
+        if (!o || base !== o || m.days.length !== o.days.length) { by.set(m.id, m); put.push(m); }
+      }
+      if (put.length) await write((s) => put.forEach((n) => s.put(n)));
+      items = [...by.values()]; closeSheet(); sortHome(); render(); toast(put.length ? `${put.length}件を取り込みました` : '新しいものはありませんでした');
+    } catch (_) { toast('取り込めませんでした'); }
+  };
+
+  let toastT = null;
+  function toast(m, undo) {
+    const t = $('toast'); t.textContent = ''; const s = document.createElement('span'), [a, b2] = String(m).split('<small>'); s.textContent = a; if (b2) { const q = document.createElement('small'); q.textContent = b2.replace('</small>', ''); s.appendChild(q); } t.appendChild(s);
+    if (undo) { const b = document.createElement('button'); b.textContent = '元に戻す'; b.onclick = () => { t.classList.remove('on'); undo(); }; t.appendChild(b); }
+    t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), undo ? 5000 : 2200);
+  }
+
+
+  // ---------- 起動 ----------
+  (async () => { try { db = await openDB(); items = await getAll(); } catch (_) { toast('データを読みこめませんでした'); } sortHome(); render(); })();
+
+  // ---------- 自動アップデート ----------
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('sw.js');
+        const show = (w) => { const b = $('updateBanner'); b.style.display = 'flex'; b.onclick = () => { b.textContent = '更新中…'; w.postMessage('SKIP_WAITING'); }; };
+        if (reg.waiting && navigator.serviceWorker.controller) show(reg.waiting);
+        reg.addEventListener('updatefound', () => { const n = reg.installing; if (!n) return; n.addEventListener('statechange', () => { if (n.state === 'installed' && navigator.serviceWorker.controller) show(n); }); });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+        let done = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (done) return; done = true; location.reload(); });
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
